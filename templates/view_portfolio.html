@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Portföylerim</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        window.onload = function() {
+            // Eğer error veya success mesajı varsa, 2 saniye sonra sayfayı yenile
+            var message = document.querySelector('.message');
+            if (message) {
+                setTimeout(function() {
+                    window.location.href = window.location.href.split('?')[0]; // Sayfayı yeniden yükle
+                }, 2000);
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Hoşgeldin, {{ user_name }}!</h1>
+    {% if request.args.get('error') %}
+    <div class="message error">
+        {{ request.args.get('error') }}
+    </div>
+    {% elif request.args.get('success') %}
+    <div class="message success">
+        {{ request.args.get('success') }}
+    </div>
+    {% endif %}
+
+    <h1>PORTFÖYLER</h1>
+
+    <!-- Hata mesajını görüntülemek için -->
+    {% if error %}
+    <p style="color: red; font-weight: bold;">{{ error }}</p>
+    {% endif %}
+
+    {% if portfolios %}
+    <table border="1" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                <th>Portföy Adı</th>
+                <th>Oluşturulma Tarihi</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for portfolio in portfolios %}
+            <tr>
+                <td>{{ portfolio[1] }}</td>
+                <td>{{ portfolio[2] }}</td>
+                <td>
+                    <div class="action-buttons">
+                        <a href="/portfolio_details/{{ portfolio[0] }}" class="btn btn-primary">Portföy Detayları</a>
+                        <a href="/add_asset/{{ portfolio[0] }}" class="btn btn-primary">Varlık Ekle</a>
+                        <a href="/delete_asset/{{ portfolio[0] }}" class="btn btn-primary">Varlık Sil</a>
+                        <form class="delete-form" action="{{ url_for('delete_portfolio', portfolio_id=portfolio[0]) }}" method="POST" style="display:inline;">
+                         <button type="submit" onclick="return confirm('Bu portföyü silmek istediğinizden emin misiniz?');">Sil</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="message-box">
+    <span class="message-icon">⚠️</span>
+    <p><strong>Henüz eklenmiş portföyünüz yok.</strong></p>
+    <p>Lütfen yeni bir portföy ekleyin.</p>
+</div>
+
+    {% endif %}
+
+    <p><a href="{{ url_for('add_portfolio') }}">Yeni Portföy Ekle</a></p>
+    <p style="margin-top: 20px;">
+    <a href="{{ url_for('logout') }}">Çıkış Yap</a>
+    </p>
+
+</body>
+</html>

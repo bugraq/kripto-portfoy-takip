@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portföy Ekle</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .add-portfoy-container {
+            padding: 20px 30px;
+            border-radius: 8px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .add-portfoy-container h2 {
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .add-portfoy-container label {
+            display: block;
+            margin-bottom: 8px;
+            text-align: left;
+            color: #000000;
+            font-weight: bold; /* Kalın yazı */
+            font-size: 16px;   /* Yazı boyutunu büyütme */
+}
+
+        .add-portfoy-container input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .add-portfoy-container button {
+            background-color: #002aff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .add-portfoy-container button:hover {
+            background-color: #0056b3;
+        }
+        .add-portfoy-container .back-to-portfolio {
+            margin-top: 15px;
+        }
+        .add-portfoy-container .back-to-portfolio a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .add-portfoy-container .back-to-portfolio a:hover {
+            color: #0056b3;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="add-portfoy-container">
+        <h2>Portföy Ekle</h2>
+
+        <!-- Başarı veya hata mesajı -->
+        {% if success %}
+        <p class="success-message">{{ success }}</p>
+        {% endif %}
+        {% if error %}
+        <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <label for="portfolio_name">Portföy Adı:</label>
+            <input type="text" name="portfolio_name" id="portfolio_name" placeholder="Portföyünüzün adını girin" required>
+
+            <button type="submit">Portföy Ekle</button>
+        </form>
+
+        <div class="back-to-portfolio">
+            <a href="{{ url_for('view_portfolio') }}" class="btn">Portföylere Dön</a>
+        </div>
+    </div>
+</body>
+</html>

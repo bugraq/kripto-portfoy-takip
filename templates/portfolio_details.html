@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portföy Detayları</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+    window.onload = function() {
+        // Eğer başarı mesajı varsa, 2 saniye sonra gizle
+        var successMessage = document.querySelector('.message.success');
+        if (successMessage) {
+            setTimeout(function() {
+                successMessage.style.display = 'none';
+            }, 2000);  // 2000ms = 2 saniye
+        }
+    };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Portföy Detayları</h1>  <!-- Buradaki "Portföy Detayları" başlığı zaten doğru -->
+
+        <!-- Başarı mesajı -->
+        {% if request.args.get('success') %}
+        <div class="message success">
+            {{ request.args.get('success') }}
+        </div>
+        {% endif %}
+
+        <!-- Hata mesajı -->
+        {% if error %}
+        <div class="message error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+
+        <!-- Portföydeki varlıklar -->
+        <span>Varlıklar</span>
+        <form method="POST">
+
+            <table class="table-wrapper">
+                <thead>
+                    <tr>
+                        <th>Varlık Adı</th>
+                        <th>Ortalama Maliyet</th>
+                        <th>Miktar</th>
+                        <th>Güncel Fiyat</th>
+                        <th>Toplam Değer</th>
+                        <th>Kâr/Zarar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for varlik in portfoy_varliklari %}
+                    <tr>
+                         <td>{{ varlik['VarlikAdi'] }}</td>
+                         <td>
+                             <input type="number" step="any" name="ortalama_maliyet_{{ varlik['VarlikAdi'] }}"
+                          value="{{ varlik['OrtalamaMaliyet'] }}" readonly>
+                         </td>
+                         <td>
+                             <input type="number" step="any" name="miktar_{{ varlik['VarlikAdi'] }}"
+                               value="{{ varlik['ToplamMiktar'] }}" readonly>
+                         </td>
+                         <td>
+                             <input type="number" step="0.01" name="canli_fiyat_{{ varlik['VarlikAdi'] }}"
+                        value="{{ varlik['CanliFiyat'] }}" readonly>
+                         </td>
+                         <td>{{ varlik['ToplamDeger'] }}</td>
+                         <td>{{ varlik['KarZararDurumu'] }}</td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+            </table>
+        <div class="detail-btn">
+            <!-- Kaydet butonu -->
+            <button  type="submit">Portföy Detaylarını Kaydet</button>
+        </div>
+        </form>
+
+        <!-- Ana sayfaya dönüş -->
+        <p><a href="{{ url_for('view_portfolio') }}">Portföylerim'e Dön</a></p>
+    </div>
+</body>
+</html>

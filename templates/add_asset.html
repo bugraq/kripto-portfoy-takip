@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varlık Ekle</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+    window.onload = function() {
+        // Eğer başarı mesajı varsa, 2 saniye sonra gizle
+        var successMessage = document.querySelector('.message.success');
+        if (successMessage) {
+            setTimeout(function() {
+                successMessage.style.display = 'none';
+            }, 2000);  // 2000ms = 2 saniye
+        }
+    };
+    </script>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Varlık Ekle</h1>
+
+        <!-- Başarı mesajı gösterme -->
+        {% if request.args.get('success') %}
+        <div class="message success">
+            {{ request.args.get('success') }}
+        </div>
+        {% endif %}
+
+        <!-- Varlık Ekleme Formu -->
+        <form action="{{ url_for('add_asset', portfoy_id=portfoy_id) }}" method="POST">
+            <label for="varlik">Varlık Seç</label>
+            <select id="varlik" name="varlik" required>
+                <option value="" disabled selected>Bir varlık seçin</option>
+                {% for coin in coins %}
+                <option value="{{ coin['id'] }}">
+                    {{ coin['name'] }} ({{ coin['symbol'] | upper }}) - ${{ coin['current_price'] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <!-- Ortalama Maliyet Giriş -->
+            <label for="ortalama_maliyet">Ortalama Maliyet</label>
+            <input type="number" step="0.000000001" id="ortalama_maliyet" name="ortalama_maliyet" placeholder="Ortalama maliyeti girin" required>
+
+            <!-- Miktar Giriş -->
+            <label for="miktar">Miktar</label>
+            <input type="number" step="0.000001" id="miktar" name="miktar" placeholder="Miktarı girin" required>
+
+            <!-- Formu Gönder Butonu -->
+            <button type="submit">Varlık Ekle</button>
+        </form>
+
+        <!-- Ana sayfaya dönüş bağlantısı -->
+        <p><a href="{{ url_for('view_portfolio') }}">Portföylerim'e Dön</a></p>
+    </div>
+</body>
+</html>

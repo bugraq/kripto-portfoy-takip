@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <h1>Portföy Takip Sistemine Hoşgeldiniz!</h1>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        // Mesajları 2 saniye sonra gizle
+        window.onload = function() {
+            // Başarı mesajını gizle
+            var successMessage = document.getElementById('successMessage');
+            if (successMessage) {
+                setTimeout(function() {
+                    successMessage.style.display = 'none';
+                }, 2000);  // 2 saniye
+            }
+
+            // Hata mesajını gizle
+            var errorMessage = document.getElementById('errorMessage');
+            if (errorMessage) {
+                setTimeout(function() {
+                    errorMessage.style.display = 'none';
+                }, 2000);  // 2 saniye
+            }
+        };
+    </script>
+    <style>
+        .success-message {
+            color: green;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .error-message {
+            color: red;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form">
+            <h2>Giriş Yap</h2>
+
+            <!-- Başarı mesajı -->
+            {% if success %}
+            <p class="success-message" id="successMessage">Hesabınız başarıyla oluşturuldu!</p>
+            {% endif %}
+
+            <!-- Hata mesajı -->
+            {% if error %}
+            <p class="error-message" id="errorMessage">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST">
+                <label for="email">E-posta:</label>
+                <input type="email" name="email" id="email" required><br><br>
+
+                <label for="password">Şifre:</label>
+                <input type="password" name="password" id="password" required><br><br>
+
+                <button type="submit">Giriş Yap</button>
+            </form>
+
+            <p>Hesabınız yok mu? <a href="{{ url_for('signup') }}">Kayıt Ol</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,556 @@
+/* Genel Ayarlar */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url(images/portföy.jpg);
+    background-color: #ffffff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+
+}
+
+/* Başlık */
+h1, h2, h3 {
+    text-align: center;
+    color: rgb(255, 255, 255);
+    margin-bottom: 45px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Gölge efekti */
+
+}
+span {
+    text-align: center;
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+/* Mesajlar */
+.message {
+    text-align: center;
+    padding: 10px;
+    margin: 10px auto;
+    width: 80%;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.message.error {
+    background-color: #ffe6e6;
+    color: #d8000c;
+}
+
+/* Hata mesajı için stil */
+.error-message {
+    color: red;
+    font-size: 1.5em;
+    margin-left: 20px;
+    display: block;
+    text-align: left;
+}
+
+.message.success {
+    background-color: #e6ffed;
+    color: #4caf50;
+}
+
+/* Tablo */
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px; /* Köşeleri yuvarla */
+    overflow: hidden; /* Taşan içerikleri gizle */
+}
+
+/* Tablo Başlıkları */
+th {
+    background-color: #0047ab;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Tablo Hücreleri */
+td {
+    padding: 12px 15px;
+    text-align: center; /* Hücre içeriklerini ortala */
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* Alternatif Satır Renkleri */
+tr:nth-child(even) {
+    background-color: #f2f2f2; /* Çift satırlara açık gri */
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Tablo Kapsayıcısı */
+.table-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Butonlar */
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 20px;
+    color: white;
+    background-color: #0047ab;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #003580;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #d32f2f;
+}
+
+/* Bağlantılar */
+a {
+    color: #0047ab;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Form */
+form {
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    background-color: rgba(17, 131, 193, 0.86);
+
+}
+
+.delete-form {
+    background: none; /* Arka planı kaldır */
+    box-shadow: none; /* Gölgeyi kaldır */
+    padding: 0; /* İç boşlukları sıfırla */
+    margin: 0; /* Dış boşlukları sıfırla */
+    display: inline; /* Formu satır içi yap */
+    border: none; /* Çerçeveyi kaldır */
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="submit"] {
+    background-color: #0047ab;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.detail-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+input[type="submit"]:hover {
+    background-color: #003580;
+}
+
+/* Portföylere Dön Butonu */
+.back-to-portfolio {
+    text-align: center; /* Ortalamak için */
+    margin-top: 20px; /* Üstten boşluk */
+}
+
+.back-to-portfolio .btn {
+    background-color: #0047ab; /* Mevcut renklerle uyumlu */
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-to-portfolio .btn:hover {
+    background-color: #003580; /* Hover efekti */
+}
+
+input[readonly] {
+    background-color: #ffffff; /* Açık gri arka plan */
+    border: none; /* Kenarlıkları kaldır */
+    color: #333; /* Yazı rengini belirle */
+    pointer-events: none; /* Tıklanabilirliği tamamen kaldır */
+}
+
+/* Çift satırlarda arka plan rengine uyum sağlayan readonly input */
+tr:nth-child(even) input[readonly] {
+    background-color: #f2f2f2; /* Çift satırların gri arka plan rengi */
+}
+
+.login-container {
+    position: relative;
+    z-index: 2;
+    border-radius: 10px;
+    padding: 5px;
+    max-width: 400px;
+    margin: 40px auto;
+}
+
+.login-form {
+    border-radius: 8px;
+    padding: 15px;
+    width: 200%;
+    max-width: 400px;  /* Maksimum genişlik */
+}
+
+.login-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input[type="email"], input[type="password"], input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+button[type="submit"] {
+    background-color: #ff0000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+p {
+    text-align: center;
+    font-size: 1em;
+}
+
+a {
+    color: #ffffff;
+    text-decoration: none;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Gölge efekti */
+
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Hata mesajı için stil */
+.error-message {
+    color: red;
+    font-size: 1.2em;
+    margin-left: 20px;
+    display: block;
+    text-align: left;
+}
+/* Signup Sayfası için özel stil */
+.signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -50px;  /* Üstten 20px boşluk ekleyerek formu yukarıya kaydır */
+    padding: 0;
+    background-image: url(images/portföy.jpg);
+    background-color: #ffffff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100%;
+}
+
+.signup-form {
+    border-radius: 8px;
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;  /* Maksimum genişlik */
+}
+
+h1 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input[type="email"], input[type="password"], input[type="text"], input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+button[type="submit"] {
+    background-color: #ff0000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+p {
+    text-align: center;
+    font-size: 1em;
+    color: #000000;
+    font-weight: 900; /* Yazıyı kalın yapar */
+}
+
+a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.success-message {
+    text-align: center;
+    padding: 10px;
+    margin: 20px auto;
+    width: 80%;
+    background-color: #e6ffed; /* Yeşilimsi bir arka plan */
+    color: #4caf50; /* Yeşil yazı rengi */
+    border-radius: 5px;
+    font-weight: bold;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.error-message {
+    text-align: center;
+    padding: 10px;
+    margin: 20px auto;
+    width: 80%;
+    background-color: #ffe6e6; /* Kırmızımsı bir arka plan */
+    color: #f44336; /* Kırmızı yazı rengi */
+    border-radius: 5px;
+    font-weight: bold;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Varlık Silme Sayfası için stil */
+
+/* Genel Tablo Ayarları */
+.asset-table {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.asset-table th, .asset-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.asset-table th {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+/* Tablo satırları */
+.asset-table tr:nth-child(even) {
+    background-color: #f9f9f9;  /* Çift satırlara açık gri arka plan */
+}
+
+/* Silme Butonu Konteyneri */
+.delete-btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Silme Butonu */
+.delete-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+    background-color: darkred;
+}
+
+/* Silme Formu için stil (sadece delete-form sınıfına sahip form için geçerli) */
+.delete-form {
+    background: none; /* Arka planı kaldır */
+    box-shadow: none; /* Gölgeyi kaldır */
+    padding: 0; /* İç boşlukları sıfırla */
+    margin: 0; /* Dış boşlukları sıfırla */
+    display: inline; /* Formu satır içi yap */
+    border: none; /* Border'ı kaldır */
+}
+
+/* Geri Dön Butonu */
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-link:hover {
+    background-color: #2980b9;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+/* Hata mesajı için stil */
+.error-message {
+    color: red;
+    font-size: 1.2em;
+    margin-left: 20px;
+    display: block;
+    text-align: left;
+}
+.message-box {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff3cd; /* Açık sarı bir arka plan */
+    border: 2px solid #ffeeba; /* Sarı bir çerçeve */
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-family: 'Poppins', sans-serif;
+}
+
+.message-box .message-icon {
+    font-size: 2em; /* İkon boyutu */
+    color: #856404; /* Sarı tema rengine uygun */
+    display: block;
+    margin-bottom: 5px; /* İkon ile yazı arasına boşluk */
+}
+
+.message-box p {
+    margin: 0;
+    font-size: 1.2em;
+    color: #856404;
+}
+
+.message-box p:first-child {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* Mobil Uyum */
+@media (max-width: 768px) {
+    table {
+        width: 100%; /* Mobil için tam genişlik */
+        font-size: 12px; /* Daha küçük yazı boyutu */
+    }
+
+    th, td {
+        padding: 8px; /* Daha az padding */
+    }
+
+    .btn, button {
+        padding: 8px 10px; /* Mobil butonlar için küçültme */
+    }
+}
